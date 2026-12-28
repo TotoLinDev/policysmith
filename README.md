@@ -1,11 +1,11 @@
 # PolicySmith
 
-**Executable guardrails for AI agent tool calls.**
+**Executable guardrails for AI agent tool calls.**  
 PolicySmith turns a written refund policy into deterministic code, finds a bypass with bounded red-team agents, and enforces only the human-approved version at the tool boundary.
 
 **The principle: LLM proposes. OPA decides.**
 
-[Live demo]({{LIVE_DEMO_URL}}) · [Demo video (2:45)]({{DEMO_VIDEO_URL}}) · [Devpost submission]({{DEVPOST_URL}})
+[Live demo]({{LIVE_DEMO_URL}}) · [Demo video (2:45)]({{DEMO_VIDEO_URL}}) · [Devpost submission]({{DEVPOST_URL}}) · [Source](https://github.com/TotoLinDev/policysmith)
 
 > Built for the Zyrelyx Global AI Hackathon. The demo uses synthetic orders and mock refunds only. No real payments, customers, or production systems are connected.
 
@@ -288,7 +288,7 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component versions, l
 
 | Person | Role |
 |---|---|
-| **{{YOUR_NAME}}** | Solo builder — product definition, architecture, backend, frontend, QA, demo recording, documentation, submission. |
+| **TOTO-LIN** | Solo builder — product definition, architecture, backend, frontend, QA, demo recording, documentation, submission. |
 
 ## Links
 
