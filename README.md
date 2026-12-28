@@ -5,7 +5,7 @@ PolicySmith turns a written refund policy into deterministic code, finds a bypas
 
 **The principle: LLM proposes. OPA decides.**
 
-[Live demo]({{LIVE_DEMO_URL}}) · [Demo video (2:45)]({{DEMO_VIDEO_URL}}) · [Devpost submission]({{DEVPOST_URL}}) · [Source](https://github.com/TotoLinDev/policysmith)
+[Live demo](https://policysmith-sm6d.onrender.com/) · [Demo video (2:45)]({{DEMO_VIDEO_URL}}) · [Devpost submission]({{DEVPOST_URL}}) · [Source](https://github.com/TotoLinDev/policysmith)
 
 > Built for the Zyrelyx Global AI Hackathon. The demo uses synthetic orders and mock refunds only. No real payments, customers, or production systems are connected.
 
@@ -211,6 +211,8 @@ Copy `.env.example` to `.env`. Never commit a real `.env`.
 | `LLM_MODEL` | No | Verified model ID with JSON output support. |
 | `LLM_TIMEOUT_SECONDS` | No | Per-request model timeout; default 20. |
 | `RUN_TIMEOUT_SECONDS` | No | Intended end-to-end hardening budget; default 90. |
+| `MAX_RUNS_PER_10MIN_PER_IP` | No | Cost guard for live-LLM deployments; default 8. |
+| `MAX_RUNS_PER_HOUR` | No | Global cost guard for live-LLM deployments; default 30. |
 | `DATABASE_URL` | No | SQLAlchemy SQLite URL. Default: `sqlite:///<repo>/data/policysmith.db`. Docker: `sqlite:////data/policysmith.db`. |
 | `POLICYSMITH_DATA_DIR` | No | Default local data directory when `DATABASE_URL` is unset. |
 | `PORT` | No | Container port injected by the deployment platform; default 8000. |
@@ -288,14 +290,13 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component versions, l
 
 | Person | Role |
 |---|---|
-| **TOTO-LIN** | Solo builder — product definition, architecture, backend, frontend, QA, demo recording, documentation, submission. |
+| **LIN Wanzhou** | Solo builder — product definition, architecture, backend, frontend, QA, demo recording, documentation, submission. |
 
 ## Links
 
-- **Live demo:** {{LIVE_DEMO_URL}}
+- **Live demo:** https://policysmith-sm6d.onrender.com/
 - **Demo video (2:45):** {{DEMO_VIDEO_URL}}
 - **Devpost:** {{DEVPOST_URL}}
-- **Example run:** {{EXAMPLE_RUN_ID}}
 - **Architecture and setup:** this README
 
 ## What's next

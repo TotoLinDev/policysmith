@@ -12,6 +12,7 @@ ARG OPA_VERSION=v1.23.3
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    APP_ENV=production \
     OPA_BIN=/usr/local/bin/opa \
     DATABASE_URL=sqlite:////data/policysmith.db
 

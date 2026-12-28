@@ -25,6 +25,7 @@ from .orchestrator import (
     startup,
 )
 from .policy import PolicyEngineError, PolicyEvaluator, opa_version
+from .rate_limit import RateLimitExceeded, run_limiter
 from .schemas import ConfirmRequest, GatewayRequest, HardeningRunCreate, PolicySpec
 from .seed import WORKSPACE_ID, ensure_seeded, reset_demo, reset_sandbox
 
@@ -138,6 +139,7 @@ def demo(db: Session = Depends(get_db)) -> dict[str, Any]:
 @app.post("/api/hardening-runs", status_code=202)
 def create_run(
     body: HardeningRunCreate,
+    request: Request,
     db: Session = Depends(get_db),
 ) -> JSONResponse:
     workspace = db.get(Workspace, body.workspace_id)
@@ -154,6 +156,19 @@ def create_run(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    if llm_configured():
+        try:
+            run_limiter.check_and_record(request.client.host if request.client else "unknown")
+        except RateLimitExceeded as exc:
+            # The run already exists only if we committed; it does not. Keep
+            # the run row out of the database when the public cost guard trips.
+            db.delete(run)
+            db.commit()
+            raise HTTPException(
+                status_code=429,
+                detail=str(exc),
+                headers={"Retry-After": str(exc.retry_after_seconds)},
+            ) from exc
     start_hardening_thread(run.id)
     return JSONResponse(status_code=202, content={"run_id": run.id, "status": "queued"})
 
