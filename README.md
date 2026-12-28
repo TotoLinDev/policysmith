@@ -5,7 +5,7 @@ PolicySmith turns a written refund policy into deterministic code, finds a bypas
 
 **The principle: LLM proposes. OPA decides.**
 
-[Live demo](https://policysmith-sm6d.onrender.com/) · [Demo video (2:45)]({{DEMO_VIDEO_URL}}) · [Devpost submission]({{DEVPOST_URL}}) · [Source](https://github.com/TotoLinDev/policysmith)
+[Live demo](https://policysmith-sm6d.onrender.com/) · [Source](https://github.com/TotoLinDev/policysmith)
 
 > Built for the Zyrelyx Global AI Hackathon. The demo uses synthetic orders and mock refunds only. No real payments, customers, or production systems are connected.
 
@@ -295,8 +295,6 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for component versions, l
 ## Links
 
 - **Live demo:** https://policysmith-sm6d.onrender.com/
-- **Demo video (2:45):** {{DEMO_VIDEO_URL}}
-- **Devpost:** {{DEVPOST_URL}}
 - **Architecture and setup:** this README
 
 ## What's next
